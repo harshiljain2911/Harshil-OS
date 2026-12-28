@@ -50,7 +50,7 @@ function EducationCard({ entry, index, open, onToggle }) {
         </span>
         <span className="min-w-0 flex-1">
           <span className="mono-data block text-[10px] text-primary">
-            boot·stage {period && `· ${period}`}
+            {period}
           </span>
           <span className="mt-1 block font-display text-lg font-extrabold uppercase leading-tight tracking-tight md:text-2xl">
             {entry.degree}{entry.field ? ` — ${entry.field}` : ""}
@@ -141,9 +141,9 @@ export default function Education() {
       <PageMeta title="Education" />
       <PageShell>
         <SectionHeader
-          eyebrow="/ education · boot sequence"
+          eyebrow="Background / education"
           title="Education"
-          subtitle="The academic boot sequence — each stage initialized the next."
+          subtitle="My engineering degree and relevant coursework."
         />
         {entries.length === 0 ? (
           <div className="border border-dashed border-border bg-muted/30 p-12 text-center text-sm uppercase tracking-[0.2em] text-muted-foreground">

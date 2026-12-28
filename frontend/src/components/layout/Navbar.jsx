@@ -1,145 +1,59 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { Menu, Search, X } from "lucide-react";
-import { useScrolled } from "@/hooks/useScrolled";
-import { useSite } from "@/lib/useContent";
+import { ArrowUpRight, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { T } from "@/lib/testIds";
 import { cn } from "@/lib/utils";
 
-// Fallbacks mirror backend/content/site.json so nothing shifts before the fetch resolves.
-const FALLBACK_NAV_LINKS = [
-  { to: "/domains", label: "Domains" },
-  { to: "/projects", label: "Projects" },
-  { to: "/resume", label: "Resume" },
-  { to: "/certifications", label: "Certifications" },
-  { to: "/achievements", label: "Achievements" },
+const LINKS = [
+  { to: "/projects", label: "Work" },
+  { to: "/about", label: "About" },
   { to: "/education", label: "Education" },
   { to: "/experience", label: "Experience" },
   { to: "/contact", label: "Contact" },
 ];
 
-const FALLBACK_RECRUITER_LINKS = [
-  { to: "/projects", label: "Projects" },
-  { to: "/experience", label: "Experience" },
-  { to: "/certifications", label: "Certifications" },
-  { to: "/contact", label: "Contact" },
-];
-
 export const Navbar = ({ onOpenSearch }) => {
-  const scrolled = useScrolled();
   const { pathname } = useLocation();
-  const { data: site } = useSite();
   const [menuOpen, setMenuOpen] = useState(false);
-  const recruiter = pathname.startsWith("/recruiter");
-  const links = (recruiter ? site?.nav?.recruiter : site?.nav?.primary)
-    || (recruiter ? FALLBACK_RECRUITER_LINKS : FALLBACK_NAV_LINKS);
-  const identity = site?.identity;
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark"; }
+    catch { return "dark"; }
+  });
 
-  // Close the mobile menu on route change
   useEffect(() => { setMenuOpen(false); }, [pathname]);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("portfolio-theme", theme); } catch { /* storage may be unavailable */ }
+  }, [theme]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (event) => { if (event.key === "Escape") setMenuOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [menuOpen]);
 
+  const linkStyle = ({ isActive }) => cn("portfolio-nav-link", isActive && "portfolio-nav-active");
   return (
-    <header
-      data-testid={T.nav.root}
-      className={cn(
-        "sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur",
-        scrolled && "shadow-[0_1px_0_0_hsl(var(--border))]",
-      )}
-    >
-      {recruiter && (
-        <div
-          data-testid={T.recruiter.banner}
-          className="border-b border-border bg-primary text-primary-foreground"
-        >
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-xs uppercase tracking-[0.24em]">
-            <span>Recruiter Mode Active</span>
-            <NavLink
-              to="/"
-              data-testid={T.recruiter.exit}
-              className="border border-primary-foreground/40 px-3 py-1 hover:bg-primary-foreground hover:text-primary"
-            >
-              Exit Recruiter Mode
-            </NavLink>
-          </div>
-        </div>
-      )}
-      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
-        <NavLink
-          to="/"
-          data-testid={T.nav.link("home")}
-          className="group flex shrink-0 items-center gap-3"
-        >
-          <span className="grid h-8 w-8 place-items-center border border-border bg-card font-display text-lg font-extrabold leading-none">
-            H
-          </span>
-          <span className="font-display text-sm font-extrabold uppercase tracking-[0.18em]">
-            {identity?.display_name || "Harshil"}<span className="text-primary">/</span>{identity?.brand_suffix || "OS"}
-          </span>
+    <header data-testid={T.nav.root} className="portfolio-nav">
+      <nav className="portfolio-container portfolio-nav-inner" aria-label="Main navigation">
+        <NavLink to="/" data-testid={T.nav.link("home")} className="portfolio-brand" aria-label="Harshil Jain, home">
+          <span className="portfolio-brand-mark" aria-hidden>H<span>.</span></span>
+          <span>Harshil Jain<small>ENGINEERING STUDENT</small></span>
         </NavLink>
-
-        {/* Full navigation — shown when the CONTENT COLUMN is wide enough
-            (container query), so the Ask OS panel collapses it cleanly. */}
-        <div className="nav-desktop items-center gap-[clamp(0.125rem,0.6vw,0.75rem)]">
-          {links.map((l) => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              data-testid={T.nav.link(l.to.replace(/^\//, ""))}
-              className={({ isActive }) =>
-                cn(
-                  "whitespace-nowrap border border-transparent px-2 py-1.5 text-xs uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground",
-                  isActive && "border-border bg-card text-foreground",
-                )
-              }
-            >
-              {l.label}
-            </NavLink>
-          ))}
+        <div className="portfolio-nav-desktop">
+          {LINKS.map(({to,label})=><NavLink key={to} to={to} className={linkStyle} data-testid={T.nav.link(to.slice(1))}>{label}</NavLink>)}
         </div>
-
-        <div className="flex shrink-0 items-center gap-2">
-          <button
-            type="button"
-            data-testid="nav-search-trigger"
-            onClick={onOpenSearch}
-            className="flex items-center gap-2 border border-border bg-card px-3 py-1.5 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:border-primary hover:text-foreground"
-            aria-label="Search everything"
-          >
-            <Search className="h-3.5 w-3.5" />
-            <span className="hidden 2xl:inline">Search</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            className="nav-collapsed items-center border border-border bg-card px-3 py-1.5 text-muted-foreground hover:border-primary hover:text-foreground"
-          >
-            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+        <div className="portfolio-nav-controls">
+          <button type="button" className="portfolio-icon-button" data-testid="nav-search-trigger" onClick={onOpenSearch} aria-label="Search portfolio"><Search size={19} aria-hidden /></button>
+          <button type="button" className="portfolio-icon-button" aria-label={theme==="dark"?"Switch to light theme":"Switch to dark theme"} onClick={()=>setTheme(t=>t==="dark"?"light":"dark")}>{theme==="dark"?<Sun size={19} aria-hidden />:<Moon size={19} aria-hidden />}</button>
+          <NavLink to="/resume" className="portfolio-button portfolio-button-primary portfolio-nav-resume" data-testid={T.nav.link("resume")}>Résumé <ArrowUpRight size={15} aria-hidden /></NavLink>
+          <button type="button" aria-label={menuOpen?"Close menu":"Open menu"} aria-expanded={menuOpen} aria-controls="portfolio-mobile-menu" className="portfolio-icon-button portfolio-menu-button" onClick={()=>setMenuOpen(v=>!v)}>{menuOpen?<X size={21} aria-hidden/>:<Menu size={21} aria-hidden/>}</button>
         </div>
       </nav>
-
-      {menuOpen && (
-        <div className="nav-menu-panel border-t border-border bg-background">
-          <div className="mx-auto grid max-w-7xl gap-1 px-6 py-4">
-            {links.map((l) => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                className={({ isActive }) =>
-                  cn(
-                    "border border-transparent px-3 py-2.5 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground",
-                    isActive && "border-border bg-card text-foreground",
-                  )
-                }
-              >
-                {l.label}
-              </NavLink>
-            ))}
-          </div>
-        </div>
-      )}
+      {menuOpen && <div id="portfolio-mobile-menu" className="portfolio-menu-panel"><div className="portfolio-container">
+        {LINKS.map(({to,label})=><NavLink to={to} key={to} className={linkStyle}>{label}</NavLink>)}
+        <NavLink to="/resume" className="portfolio-button portfolio-button-primary">Résumé <ArrowUpRight size={15} aria-hidden /></NavLink>
+      </div></div>}
     </header>
   );
 };

@@ -1,10 +1,10 @@
 {
   "slug": "electronics-engineering",
   "name": "Electronics Engineering",
-  "tagline": "",
-  "overview": "",
+  "tagline": "Academic and previous club interests",
+  "overview": "Part of my engineering background; my current career focus is AI engineering and software development.",
   "philosophy": null,
-  "status": "active",
+  "status": "dormant",
   "skills": [],
   "technologies": [],
   "focus_areas": [],
@@ -35,5 +35,5 @@
   "featured_quote": null,
   "key_takeaways": [],
   "metrics": [],
-  "updated_at": "2026-07-05"
+  "updated_at": "2026-12-28"
 }

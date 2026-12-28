@@ -8,7 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Terminal } from "@/components/terminal/Terminal";
 import { AIAssistant } from "@/components/assistant/AIAssistant";
 import { SearchModal } from "@/components/search/SearchModal";
-import { useCollection, useSite } from "@/lib/useContent";
+import { useCollection, useSite, useLiveContent } from "@/lib/useContent";
 import { pageTransition } from "@/lib/motionVariants";
 
 import Home from "@/pages/Home";
@@ -89,6 +89,11 @@ function Shell() {
   const { data: domains = [] } = useCollection("domains");
   const { data: site } = useSite();
 
+  const { data: isLiveContent } = useLiveContent();
+  const { pathname } = useLocation();
+
+  useEffect(() => { setAiOpen(false); }, [pathname]);
+
   const openTerminal = useCallback(() => setTermOpen(true), []);
   const openSearch = useCallback(() => setSearchOpen(true), []);
   const closeAssistant = useCallback((val) => setAiOpen(val === false ? true : false), []);
@@ -124,7 +129,7 @@ function Shell() {
           TWO independent scroll containers — the portfolio (#app-scroll) and the
           assistant's own message list. Opening Ask OS shrinks the portfolio
           column (push layout) rather than covering it. */}
-      <div className="relative flex h-full overflow-hidden">
+      <div className="portfolio-shell relative flex h-full overflow-hidden">
         <div
           id="app-scroll"
           className="app-main-col flex h-full min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain scroll-smooth"
@@ -135,7 +140,7 @@ function Shell() {
           </div>
           <Footer />
         </div>
-        <AIAssistant open={aiOpen} onClose={closeAssistant} />
+        {isLiveContent && (pathname === "/developer" || aiOpen) && <AIAssistant open={aiOpen} onClose={closeAssistant} />}
       </div>
       <Terminal open={termOpen} onClose={() => setTermOpen(false)} projects={projects} domains={domains} site={site} />
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />

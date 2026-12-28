@@ -23,7 +23,7 @@ export default function About() {
 
   return (
     <>
-      <PageMeta title="Engineer DNA" />
+      <PageMeta title="About" />
       <PageShell>
         <SectionHeader
           eyebrow={about?.eyebrow || "/ about"}

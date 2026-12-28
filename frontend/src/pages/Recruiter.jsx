@@ -11,7 +11,7 @@ export default function Recruiter() {
   const { data: certs = [] } = useCollection("certifications");
   const { data: site } = useSite();
   const recruiter = site?.recruiter;
-  const shipped = projects.filter((p) => p.status === "shipped").slice(0, 4);
+  const shipped = projects.filter((p) => p.status === "shipped" || p.status === "prototype").slice(0, 4);
 
   return (
     <>
@@ -27,7 +27,7 @@ export default function Recruiter() {
           <div className="eyebrow">Currently</div>
           {experience[0] && (
             <div className="mt-3 border border-primary bg-primary/5 p-6 md:p-8">
-              <div className="mono-data text-[10px] text-primary">{experience[0].start} → now</div>
+              <div className="mono-data text-[10px] text-primary">{experience[0].start} → {experience[0].end || "now"}</div>
               <div className="mt-2 font-display text-3xl font-extrabold uppercase leading-none tracking-tight md:text-5xl">
                 {experience[0].role}
               </div>
@@ -38,7 +38,7 @@ export default function Recruiter() {
         </section>
 
         <section className="mb-16">
-          <div className="eyebrow">Shipped</div>
+          <div className="eyebrow">Selected work</div>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             {shipped.map((p) => <ProjectCard key={p.slug} project={p} />)}
           </div>
@@ -60,8 +60,8 @@ export default function Recruiter() {
             <Link to="/contact" className="border border-primary bg-primary px-5 py-3 text-xs font-bold uppercase tracking-[0.24em] text-primary-foreground hard-shadow-hover">
               Contact
             </Link>
-            <Link to="/domains" className="border border-border bg-card px-5 py-3 text-xs font-bold uppercase tracking-[0.24em] hover:border-primary">
-              Domain Resumes
+            <Link to="/resume" className="border border-border bg-card px-5 py-3 text-xs font-bold uppercase tracking-[0.24em] hover:border-primary">
+              View résumé
             </Link>
           </div>
         </section>

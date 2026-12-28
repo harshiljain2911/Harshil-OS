@@ -14,8 +14,8 @@ export default function Domains() {
       <PageShell>
         <SectionHeader
           eyebrow="/ domains"
-          title="Engineering domains"
-          subtitle="The rooms of the house — ordered by depth of practice. Featured domain gets the wide slot."
+          title="Learning focus"
+          subtitle="My current AI and software learning goals, alongside my wider engineering background."
         />
         {isLoading ? (
           <div className="grid gap-4 md:grid-cols-3">

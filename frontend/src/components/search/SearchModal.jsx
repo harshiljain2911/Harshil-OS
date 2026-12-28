@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, X } from "lucide-react";
-import { client } from "@/lib/api";
+import { fallbackCollections } from "@/lib/useContent";
 import { cn } from "@/lib/utils";
 
 const KIND_LABEL = {
@@ -44,17 +44,20 @@ export const SearchModal = ({ open, onClose }) => {
     clearTimeout(debounceRef.current);
     if (q.trim().length < 2) { setResults([]); setState("idle"); return; }
     setState("loading");
-    debounceRef.current = setTimeout(async () => {
-      try {
-        const { data } = await client.get("/content/search", { params: { q } });
-        setResults(data.results || []);
-        setActive(0);
-        setState("done");
-      } catch {
-        setResults([]);
-        setState("done");
-      }
-    }, 180);
+    debounceRef.current = setTimeout(() => {
+      const entries = [
+        {kind:"education",title:"Education at LNMIIT",subtitle:"B.Tech ECE, Class of 2028",path:"/education"},
+        {kind:"resume",title:"Résumé",subtitle:"CV, download PDF",path:"/resume"},
+        {kind:"about",title:"About Harshil Jain",subtitle:"AI engineering, software, C++, Python, DSA",path:"/about"},
+        {kind:"contact",title:"Contact",subtitle:"Summer 2027 internships, email, LinkedIn",path:"/contact"},
+        ...fallbackCollections.projects.filter(p=>p.status!=="archived").map(p=>({kind:"projects",title:p.title,subtitle:p.subtitle,path:`/projects/${p.slug}`})),
+        ...fallbackCollections.domains.map(d=>({kind:"domains",title:d.name,subtitle:d.tagline,path:`/domains/${d.slug}`})),
+        ...fallbackCollections.experience.map(e=>({kind:"experience",title:e.role,subtitle:e.org,path:"/experience"}))
+      ];
+      const terms=q.trim().toLowerCase().split(/\s+/);
+      setResults(entries.filter(e=>terms.every(t=>`${e.title} ${e.subtitle}`.toLowerCase().includes(t))).slice(0,16));
+      setActive(0); setState("done");
+    }, 100);
   }, []);
 
   const go = (r) => {
@@ -64,7 +67,7 @@ export const SearchModal = ({ open, onClose }) => {
   };
 
   const onKeyDown = (e) => {
-    if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, results.length - 1)); }
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.max(0, Math.min(a + 1, results.length - 1))); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
     else if (e.key === "Enter") { e.preventDefault(); go(results[active]); }
   };
@@ -80,7 +83,7 @@ export const SearchModal = ({ open, onClose }) => {
       onClick={onClose}
     >
       <div
-        className="mx-auto flex max-h-[70vh] w-full max-w-2xl flex-col border border-border bg-card"
+        className="mx-auto flex max-h-[70vh] w-full max-w-2xl flex-col rounded-xl border border-border bg-card"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-border px-4 py-3">
