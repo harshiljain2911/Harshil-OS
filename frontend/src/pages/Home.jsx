@@ -66,13 +66,8 @@ export default function Home() {
           <div className="portfolio-hero-panel">
             <div className="portfolio-panel-top"><span className="portfolio-panel-label"><span className="portfolio-mini-dot" /> CURRENT FOCUS</span><span>DEC 2026</span></div>
             <div className="portfolio-panel-content">
-              <div className="portfolio-panel-graphic" aria-hidden>
-                <svg viewBox="0 0 380 144" fill="none" focusable="false">
-                  <path d="M13 72H73L108 36H171L205 72H267L305 36H368M13 72H73L108 108H171L205 72H267L305 108H368" stroke="currentColor" strokeWidth="1.3" />
-                  <path d="M108 36v72M171 36v72M305 36v72" stroke="currentColor" strokeWidth="1" strokeDasharray="3 6" opacity=".65" />
-                  {[ [13,72],[73,72],[108,36],[108,108],[171,36],[171,108],[205,72],[267,72],[305,36],[305,108],[368,36],[368,108] ].map(([x,y],i)=><circle key={i} cx={x} cy={y} r={i===6?7:3.2} fill="var(--p-panel)" stroke="currentColor" strokeWidth="1.4"/>)}
-                  <circle cx="205" cy="72" r="17" stroke="currentColor" opacity=".26"/>
-                </svg>
+              <div className="portfolio-portrait-wrap">
+                <img className="portfolio-portrait" src="/harshil-jain-portrait.webp" alt="Harshil Jain" width="640" height="640" fetchPriority="high" />
               </div>
               <h3>From fundamentals to<br />reliable AI systems.</h3>
               <p>Learn the concept. Build it. Test it. Explain it.</p>
