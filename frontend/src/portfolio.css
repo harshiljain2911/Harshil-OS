@@ -197,7 +197,14 @@ html,body,#root { min-width: 0; }
  .portfolio-footer-bottom { flex-direction:column;align-items:flex-start; }
 }
 
-/* Profile portrait — constrain the crop and preserve the existing hero rhythm. */
-.portfolio-portrait-wrap { display:flex; justify-content:center; margin:0 0 23px; }
+/* Portraits live in the personal introduction and direct-contact sections. */
+.portfolio-about-portrait { text-align:center; }
+.portfolio-about-portrait .portfolio-portrait { margin-inline:auto; }
+.portfolio-contact-profile { display:flex; align-items:center; gap:22px; }
+.portfolio-contact-portrait { width:104px; height:104px; flex:0 0 auto; object-fit:cover; border-radius:12px; border:1px solid var(--p-border); }
+@media (max-width: 520px) {
+ .portfolio-contact-profile { align-items:flex-start; flex-direction:column; gap:14px; }
+ .portfolio-contact-portrait { width:84px; height:84px; }
+}
 .portfolio-portrait { display:block; width:min(100%, 236px); aspect-ratio:1; height:auto; object-fit:cover; border:1px solid var(--p-border); border-radius:16px; }
 @media (max-width: 700px) { .portfolio-portrait { width:min(100%, 220px); } }

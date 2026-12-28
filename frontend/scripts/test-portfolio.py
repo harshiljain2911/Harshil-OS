@@ -22,8 +22,8 @@ with sync_playwright() as p:
   page.goto(url,wait_until="networkidle")
   expect(page.get_by_role("heading",name="Harshil Jain.")).to_be_visible()
   expect(page.get_by_text("270+",exact=True)).to_be_visible()
-  expect(page.get_by_role("img",name="Harshil Jain",exact=True)).to_be_visible()
-  assert page.get_by_role("img",name="Harshil Jain",exact=True).evaluate("(img) => img.complete && img.naturalWidth > 0")
+  expect(page.get_by_role("img",name="Harshil Jain",exact=True)).to_have_count(0)
+  expect(page.locator(".portfolio-panel-graphic svg")).to_be_visible()
   expect(page.get_by_text("Bug2Brief",exact=True).first).to_be_visible()
   assert page.evaluate("document.getElementById('app-scroll').scrollWidth <= document.getElementById('app-scroll').clientWidth + 1"),("overflow",name)
   page.screenshot(path=f"/tmp/port-{name}-dark.png",full_page=False)
@@ -52,6 +52,10 @@ with sync_playwright() as p:
   for path,heading in [("/resume","Harshil Jain"),("/about","A little about me"),("/education","Education"),("/experience","Experience"),("/developer","Technical details"),("/contact","Let’s connect")]:
    page.goto(url+path,wait_until="networkidle")
    expect(page.get_by_role("heading",name=heading,exact=True).first).to_be_visible()
+   if path in ["/about","/contact"]:
+    portrait=page.get_by_role("img",name="Harshil Jain",exact=True)
+    expect(portrait).to_be_visible()
+    assert portrait.evaluate("(img) => img.complete && img.naturalWidth > 0")
    assert page.evaluate("document.getElementById('app-scroll').scrollWidth <= document.getElementById('app-scroll').clientWidth + 1"),("overflow",name,path)
   expect(page.get_by_role("button",name="Open email draft")).to_be_visible()
   expect(page.get_by_role("link",name="Email me")).to_be_visible()
