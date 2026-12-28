@@ -55,10 +55,13 @@ export default function Contact() {
           subtitle={contact?.page_subtitle || "Direct line. Recruiter emails welcome. Product ideas welcomer."}
         />
 
-        <div className="mb-6 max-w-3xl rounded-xl border border-border bg-card p-5 text-sm">
-          <p className="font-semibold">Direct contact</p>
-          <p className="mt-2 text-muted-foreground">For internships and collaborations, email me or connect on LinkedIn.</p>
-          <div className="mt-4 flex flex-wrap gap-3"><a className="portfolio-button portfolio-button-secondary" href={site.social.email}>Email me</a><a className="portfolio-button portfolio-button-secondary" href={site.social.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></div>
+        <div className="portfolio-contact-profile mb-6 max-w-3xl rounded-xl border border-border bg-card p-5 text-sm">
+          <img src="/harshil-jain-portrait.webp" alt="Harshil Jain" width="640" height="640" className="portfolio-contact-portrait" />
+          <div className="min-w-0">
+            <p className="font-semibold">Harshil Jain · Direct contact</p>
+            <p className="mt-2 text-muted-foreground">For internships and collaborations, email me or connect on LinkedIn.</p>
+            <div className="mt-4 flex flex-wrap gap-3"><a className="portfolio-button portfolio-button-secondary" href={site.social.email}>Email me</a><a className="portfolio-button portfolio-button-secondary" href={site.social.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></div>
+          </div>
         </div>
         <form
           onSubmit={submit}

@@ -35,6 +35,10 @@ export default function About() {
             {bio.map((p, i) => <p key={i}>{p}</p>)}
           </div>
           <aside className="space-y-4">
+            <figure className="portfolio-about-portrait rounded-xl border border-border bg-card p-4">
+              <img src="/harshil-jain-portrait.webp" alt="Harshil Jain" width="640" height="640" className="portfolio-portrait" />
+              <figcaption className="mt-3 text-sm text-muted-foreground"><strong className="block text-foreground">Harshil Jain</strong>LNMIIT · Class of 2028</figcaption>
+            </figure>
             {facts.map((f) => (
               <div key={f.label} className="border border-border bg-card p-5">
                 <div className="eyebrow">{f.label}</div>
