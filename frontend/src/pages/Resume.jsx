@@ -1,22 +1,31 @@
-import { ArrowUpRight, Download, FileText } from "lucide-react";
+import { ArrowUpRight, Download, FileText, GraduationCap } from "lucide-react";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { PageShell, SectionHeader } from "@/components/layout/PageShell";
-import { useCollection } from "@/lib/useContent";
 import { T } from "@/lib/testIds";
 
+const documents = [
+  { title: "Public résumé", icon: FileText, filename: "Harshil_Jain_Resume.pdf", description: "A concise, one-page overview for AI and software engineering internships: selected work, coding foundations, education and campus leadership.", downloadLabel: "Download résumé", testId: T.resume.downloadPdf },
+  { title: "Research CV", icon: GraduationCap, filename: "Harshil_Jain_Research_CV.pdf", description: "Research-focused profile for academic internships: research interests, relevant coursework, Bug2Brief and technical preparation.", downloadLabel: "Download CV" },
+];
+
 export default function Resume() {
-  const { data: entries = [] }=useCollection("resumes");
-  const primary=entries.find(r=>r.featured) || entries.find(r=>r.resume_type==="general");
-  const file=primary?.pdf_url;
-  const url=file && file.endsWith("Harshil_Jain_Resume.pdf") ? "/Harshil_Jain_Resume.pdf" :
-    file && file.startsWith("/") ? `https://api.harshiljain.online${file}` : file;
   return <>
-    <PageMeta title="Résumé" description="Public résumé of Harshil Jain, B.Tech ECE 2028." />
+    <PageMeta title="Résumé & Research CV" description="Public résumé and research CV of Harshil Jain, B.Tech ECE 2028." />
     <PageShell>
-      <SectionHeader eyebrow="Résumé" title="Harshil Jain" subtitle="AI engineering & software development · B.Tech ECE, Class of 2028" />
-      <div className="max-w-3xl rounded-xl border bg-card p-6 md:p-9">
-        <div className="flex items-start gap-5"><div className="rounded-lg bg-primary/10 p-3 text-primary"><FileText size={30} aria-hidden/></div><div><h2 className="font-semibold text-2xl">Public résumé</h2><p className="mt-2 text-muted-foreground leading-relaxed">Selected project, coding foundations, education and campus leadership. Seeking Summer 2027 internships.</p><p className="mt-3 text-sm text-muted-foreground">Updated December 2026</p></div></div>
-        {url ? <div className="portfolio-actions mt-7"><a href={url} target="_blank" rel="noreferrer" className="portfolio-button portfolio-button-secondary">Open PDF <ArrowUpRight size={18} aria-hidden/></a><a href={url} download="Harshil_Jain_Resume.pdf" data-testid={T.resume.downloadPdf} className="portfolio-button portfolio-button-primary"><Download size={18} aria-hidden/> Download résumé</a></div> : <p className="mt-6 text-muted-foreground">A résumé is available on request. <a className="text-primary" href="mailto:kotaharshil2906@gmail.com">Email me</a>.</p>}
+      <SectionHeader eyebrow="Documents" title="Harshil Jain" subtitle="AI engineering & software development · B.Tech ECE, Class of 2028" />
+      <div className="grid gap-5 lg:grid-cols-2">
+        {documents.map(({title,icon:Icon,filename,description,downloadLabel,testId})=>
+          <article key={filename} className="flex flex-col rounded-xl border bg-card p-6 md:p-8">
+            <div className="flex items-start gap-4">
+              <div className="rounded-lg bg-primary/10 p-3 text-primary"><Icon size={28} aria-hidden/></div>
+              <div><h2 className="font-semibold text-xl md:text-2xl">{title}</h2><p className="mt-2 text-muted-foreground leading-relaxed">{description}</p><p className="mt-3 text-sm text-muted-foreground">PDF · Updated December 2026</p></div>
+            </div>
+            <div className="portfolio-actions mt-auto pt-7">
+              <a href={`/${filename}`} target="_blank" rel="noreferrer" className="portfolio-button portfolio-button-secondary" aria-label={`Open ${title} PDF`}>Open PDF <ArrowUpRight size={17} aria-hidden/></a>
+              <a href={`/${filename}`} download={filename} data-testid={testId} className="portfolio-button portfolio-button-primary"><Download size={18} aria-hidden/> {downloadLabel}</a>
+            </div>
+          </article>
+        )}
       </div>
     </PageShell>
   </>;

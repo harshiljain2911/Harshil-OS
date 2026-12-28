@@ -183,11 +183,11 @@
       "copyright_name": "Harshil Jain"
     },
     "favicon": {
-      "url": null
+      "url": "https://www.harshiljain.online/portfolio-icon-v2.svg"
     },
     "profile_image": {
-      "url": null,
-      "alt": null
+      "url": "https://www.harshiljain.online/harshil-jain-portrait.webp",
+      "alt": "Harshil Jain"
     },
     "nav": {
       "primary": [
@@ -774,6 +774,17 @@
         "thumbnail_url": null,
         "version": "December 2026",
         "featured": true,
+        "updated_at": "2026-12-28"
+      },
+      {
+        "slug": "research-cv",
+        "title": "Harshil Jain — Research CV",
+        "resume_type": "custom",
+        "description": "Research interests, relevant coursework, selected project and technical preparation.",
+        "pdf_url": "/uploads/resumes/Harshil_Jain_Research_CV.pdf",
+        "thumbnail_url": null,
+        "version": "December 2026",
+        "featured": false,
         "updated_at": "2026-12-28"
       }
     ]

@@ -3,6 +3,18 @@
 All notable changes to this project are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] — 2026-12-28
+
+### Changed
+- Rebuilt the public portfolio around a responsive, recruiter-focused interface, with light and dark themes.
+- Added Harshil’s professional portrait, a downloadable research CV, and a separate software/AI internship résumé.
+- Curated the Bug2Brief case study and verified academic, coding and leadership information; unfinished projects remain untouched.
+- Added a validated offline content snapshot and email fallback for backend outages; preserved existing admin and deployment workflows.
+- Updated public metadata, favicon and social card.
+
+### Verified
+- Production frontend build, content validation and desktop/mobile browser smoke tests.
+
 ## [1.0.0] — 2026-07-15
 
 First public release. 🎉

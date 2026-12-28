@@ -17,6 +17,7 @@ export const personSchema = (site) => ({
   "@context": "https://schema.org",
   "@type": "Person",
   name: site?.identity?.full_name || "Harshil Jain",
+  image: "https://www.harshiljain.online/harshil-jain-portrait.webp",
   jobTitle: site?.identity?.role_title || site?.identity?.professional_headline || "Engineering Student",
   description: site?.identity?.positioning_statement || site?.identity?.one_liner || "",
   knowsAbout: site?.identity?.primary_focus_areas?.length
