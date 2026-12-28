@@ -31,11 +31,11 @@ function ReleaseCard({ entry, version, latest, open, onToggle, index }) {
           "mono-data shrink-0 border px-2.5 py-1.5 text-xs",
           latest ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground",
         )}>
-          v{version}.0
+          {String(version).padStart(2, "0")}
         </span>
         <span className="min-w-0 flex-1">
           <span className="mono-data block text-[10px] text-primary">
-            release · {period}{latest ? " · current" : ""}
+            {period}{!entry.end ? " · current" : ""}
           </span>
           <span className="mt-1 block font-display text-lg font-extrabold uppercase leading-tight tracking-tight md:text-2xl">
             {entry.role}
@@ -60,7 +60,7 @@ function ReleaseCard({ entry, version, latest, open, onToggle, index }) {
               {entry.summary && <p className="text-sm md:text-base">{entry.summary}</p>}
               {(entry.highlights || []).length > 0 && (
                 <div>
-                  <div className="eyebrow">Changelog</div>
+                  <div className="eyebrow">Highlights</div>
                   <ul className="mt-3 space-y-2">
                     {entry.highlights.map((h, i) => (
                       <li key={i} className="flex gap-3 border-l-2 border-primary pl-3 text-sm">
@@ -105,13 +105,13 @@ export default function Experience() {
       <PageMeta title="Experience" />
       <PageShell>
         <SectionHeader
-          eyebrow="/ experience · release history"
+          eyebrow="Background / experience"
           title="Experience"
-          subtitle="Shipped versions of the engineer. Latest release first."
+          subtitle="Campus leadership and completed academic internship experience."
         />
         {releases.length === 0 ? (
           <div className="border border-dashed border-border bg-muted/30 p-12 text-center text-sm uppercase tracking-[0.2em] text-muted-foreground">
-            No releases yet.
+            No published experience entries yet.
           </div>
         ) : (
           <div className="max-w-3xl space-y-4">

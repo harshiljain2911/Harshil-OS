@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useSite } from "@/lib/useContent";
-import { ogUrl } from "@/lib/api";
+
 
 // Shared <title>/description/OG builder so the "— Harshil OS" suffix, the
 // default meta description, and the Open Graph image all live in one place
@@ -11,7 +11,7 @@ export const PageMeta = ({ title, description, ogType = "default", ogSlug }) => 
   const suffix = site?.seo?.default_title_suffix || "Harshil OS";
   const desc = description ?? site?.seo?.default_description;
   const fullTitle = title ? `${title} — ${suffix}` : suffix;
-  const image = ogUrl(ogType, ogSlug);
+  const image = site?.seo?.og_image_default || "https://www.harshiljain.online/social-card.png";
   return (
     <Helmet>
       <title>{fullTitle}</title>

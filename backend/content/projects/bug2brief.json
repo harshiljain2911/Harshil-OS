@@ -1,0 +1,52 @@
+{
+  "slug": "bug2brief",
+  "title": "Bug2Brief",
+  "subtitle": "AI-assisted debugging briefs from error messages and optional code context.",
+  "domain_slugs": [
+    "artificial-intelligence",
+    "software-engineering"
+  ],
+  "year": 2026,
+  "status": "prototype",
+  "difficulty": "",
+  "role": "Project direction, testing and debugging (AI-assisted implementation)",
+  "stack": [
+    "TypeScript",
+    "React",
+    "Express",
+    "Google Gemini",
+    "Zod",
+    "Vitest"
+  ],
+  "tags": [
+    "LLM applications",
+    "Software testing",
+    "Structured outputs"
+  ],
+  "summary": "A web prototype submitted to the WeMakeDevs × Wispr Flow Builders hackathon in October 2026. I directed the AI-assisted development, tested and debugged the prototype. Claude generated most of the code; my role is presented honestly.",
+  "problem": "Error messages often lack enough explanation for developers to reproduce and fix an issue efficiently.",
+  "approach": "The prototype accepts an error message and optional context, requests a structured response from Gemini, and validates the response schema and evidence quotes before showing a debugging brief.",
+  "outcome": "Completed and submitted a working prototype to the hackathon; did not win. The live demo is available for exploration.",
+  "metrics": [
+    "Completed hackathon submission in October 2026",
+    "Live prototype — not a production service or benchmarked model"
+  ],
+  "learnings": "Testing and debugging an AI-assisted application highlighted the difference between a plausible LLM answer and an answer supported by the supplied evidence.",
+  "next_steps": "Independently implement more of the system as my Python and AI engineering skills develop; evaluate diagnosis quality on controlled examples.",
+  "architecture": "React client → Express API → Gemini structured output → Zod validation and evidence checks → structured debugging brief.",
+  "engineering_notes": "The prototype includes secret redaction, bounded retries and model fallback. These mechanisms are not a guarantee of diagnosis quality.",
+  "skills_learned": [
+    "Debugging",
+    "Testing",
+    "Structured LLM responses"
+  ],
+  "related_cert_slugs": [],
+  "links": [],
+  "hero_media": null,
+  "media": [],
+  "demo_video_url": null,
+  "github_url": null,
+  "live_url": "https://bug2brief.harshiljain.online/",
+  "featured": true,
+  "updated_at": "2026-12-28"
+}

@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const BACKEND_URL = (process.env.REACT_APP_BACKEND_URL || "https://api.harshiljain.online").replace(/\/$/, "");
 export const API = `${BACKEND_URL}/api`;
 
 export const client = axios.create({
@@ -8,18 +8,18 @@ export const client = axios.create({
   timeout: 20000,
 });
 
-export async function listCollection(name) {
-  const { data } = await client.get(`/content/${name}`);
+export async function listCollection(name, config) {
+  const { data } = await client.get(`/content/${name}`, config);
   return data.items;
 }
 
-export async function getItem(name, slug) {
-  const { data } = await client.get(`/content/${name}/${slug}`);
+export async function getItem(name, slug, config) {
+  const { data } = await client.get(`/content/${name}/${slug}`, config);
   return data;
 }
 
-export async function getSite() {
-  const { data } = await client.get("/content/site");
+export async function getSite(config) {
+  const { data } = await client.get("/content/site", config);
   return data;
 }
 

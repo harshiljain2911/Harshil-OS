@@ -16,13 +16,13 @@ export const StructuredData = ({ data }) => (
 export const personSchema = (site) => ({
   "@context": "https://schema.org",
   "@type": "Person",
-  name: site?.identity?.display_name || "Harshil",
+  name: site?.identity?.full_name || "Harshil Jain",
   jobTitle: site?.identity?.role_title || site?.identity?.professional_headline || "Engineering Student",
   description: site?.identity?.positioning_statement || site?.identity?.one_liner || "",
   knowsAbout: site?.identity?.primary_focus_areas?.length
     ? site.identity.primary_focus_areas
     : ["Software Engineering", "Embedded Systems", "Artificial Intelligence"],
-  url: "/",
+  url: site?.seo?.site_url || "https://www.harshiljain.online",
 });
 
 export const projectSchema = (project, site) => {
@@ -34,7 +34,7 @@ export const projectSchema = (project, site) => {
     name: project.title,
     description: project.subtitle,
     abstract: project.summary,
-    creator: { "@type": "Person", name: site?.identity?.display_name || "Harshil" },
+    creator: { "@type": "Person", name: site?.identity?.full_name || "Harshil Jain" },
     dateModified: project.updated_at,
     keywords: [...(project.tags || []), ...(project.stack || [])].join(", "),
     about: (project.domain_slugs || []).map((d) => ({ "@type": "Thing", name: d })),
@@ -50,7 +50,7 @@ export const blogSchema = (post, site) => {
     headline: post.title,
     description: post.subtitle || "",
     datePublished: post.published_at,
-    author: { "@type": "Person", name: site?.identity?.display_name || "Harshil" },
+    author: { "@type": "Person", name: site?.identity?.full_name || "Harshil Jain" },
     keywords: (post.tags || []).join(", "),
     wordCount: (post.body_md || "").split(/\s+/).length,
     timeRequired: `PT${post.reading_minutes}M`,

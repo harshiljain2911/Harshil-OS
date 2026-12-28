@@ -1,13 +1,22 @@
 {
   "slug": "artificial-intelligence",
   "name": "Artificial Intelligence",
-  "tagline": "",
-  "overview": "",
+  "tagline": "Currently building AI fundamentals",
+  "overview": "Learning Python and NumPy, mathematics and machine learning. Future study includes deep learning, LLMs, retrieval and agentic AI.",
   "philosophy": null,
-  "status": "active",
-  "skills": [],
-  "technologies": [],
-  "focus_areas": [],
+  "status": "exploring",
+  "skills": [
+    "Python foundations",
+    "NumPy foundations"
+  ],
+  "technologies": [
+    "Python",
+    "NumPy"
+  ],
+  "focus_areas": [
+    "Machine learning foundations",
+    "Reliable LLM applications"
+  ],
   "subtopics": [
     {
       "slug": "ai-agents",
@@ -26,8 +35,31 @@
     }
   ],
   "learning_journey": [],
-  "future_roadmap": [],
-  "highlight_project_slugs": [],
+  "future_roadmap": [
+    {
+      "title": "Python & NumPy",
+      "status": "in-progress"
+    },
+    {
+      "title": "Classical machine learning",
+      "status": "planned"
+    },
+    {
+      "title": "Deep learning",
+      "status": "planned"
+    },
+    {
+      "title": "LLMs & RAG",
+      "status": "planned"
+    },
+    {
+      "title": "Agentic AI & evaluation",
+      "status": "planned"
+    }
+  ],
+  "highlight_project_slugs": [
+    "bug2brief"
+  ],
   "icon": null,
   "cover_image": null,
   "theme_color": null,
@@ -40,5 +72,5 @@
   "featured_quote": null,
   "key_takeaways": [],
   "metrics": [],
-  "updated_at": "2026-07-05"
+  "updated_at": "2026-12-28"
 }

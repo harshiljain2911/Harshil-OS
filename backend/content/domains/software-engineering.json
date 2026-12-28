@@ -1,13 +1,24 @@
 {
   "slug": "software-engineering",
   "name": "Software Engineering",
-  "tagline": "",
-  "overview": "",
+  "tagline": "Building coding and software foundations",
+  "overview": "C++ and DSA practice, Git, Python, and hands-on software projects. Fuller backend engineering is a learning goal.",
   "philosophy": null,
   "status": "active",
-  "skills": [],
-  "technologies": [],
-  "focus_areas": [],
+  "skills": [
+    "C++",
+    "Data structures and algorithms",
+    "Git"
+  ],
+  "technologies": [
+    "C++",
+    "Git",
+    "Python"
+  ],
+  "focus_areas": [
+    "Problem solving",
+    "Backend engineering foundations"
+  ],
   "subtopics": [
     {
       "slug": "full-stack-development",
@@ -31,8 +42,19 @@
     }
   ],
   "learning_journey": [],
-  "future_roadmap": [],
-  "highlight_project_slugs": [],
+  "future_roadmap": [
+    {
+      "title": "Backend APIs and databases",
+      "status": "planned"
+    },
+    {
+      "title": "Testing and deployment",
+      "status": "planned"
+    }
+  ],
+  "highlight_project_slugs": [
+    "bug2brief"
+  ],
   "icon": null,
   "cover_image": null,
   "theme_color": null,
@@ -45,5 +67,5 @@
   "featured_quote": null,
   "key_takeaways": [],
   "metrics": [],
-  "updated_at": "2026-07-05"
+  "updated_at": "2026-12-28"
 }

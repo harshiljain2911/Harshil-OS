@@ -1,136 +1,112 @@
 {
   "identity": {
     "full_name": "Harshil Jain",
-    "display_name": "Harshil",
-    "brand_name": "Harshil/OS",
-    "brand_suffix": "OS",
-    "brand_slug": "harshil-os",
-    "tagline": "An engineer's operating system",
-    "one_liner": "Circuits, code, and the space between them.",
-    "positioning_statement": "Building intelligent systems across software, embedded engineering, and AI — from first principles to production.",
-    "professional_headline": "Embedded Systems • Software Engineering • Artificial Intelligence",
-    "current_status": "B.Tech ECE Student @ LNMIIT Jaipur",
+    "display_name": "Harshil Jain",
+    "brand_name": "Harshil Jain",
+    "brand_suffix": "",
+    "brand_slug": "harshil-jain",
+    "tagline": "AI engineering & software development",
+    "one_liner": "Learning deeply. Building deliberately.",
+    "positioning_statement": "Third-year B.Tech ECE student at LNMIIT Jaipur, developing AI engineering and software development skills through independent practice and hands-on projects.",
+    "professional_headline": "AI Engineering & Software Development | B.Tech ECE ’28",
+    "current_status": "B.Tech ECE student | Class of 2028",
     "institution": "The LNM Institute of Information Technology (LNMIIT), Jaipur",
-    "education_summary": "B.Tech, Electronics & Communication Engineering — 5th Semester · CGPA 7.79",
+    "education_summary": "B.Tech, Electronics & Communication Engineering — 2024–2028 (expected)",
     "primary_focus_areas": [
-      "Software Engineering",
-      "Embedded Systems",
-      "Artificial Intelligence",
-      "Electronics Engineering",
-      "Robotics & IoT"
+      "AI Engineering",
+      "Software Development",
+      "Data Structures & Algorithms"
     ],
     "current_interests": [
-      "Data Structures & Algorithms",
-      "Software Engineering",
-      "Full-Stack Development",
-      "Embedded Systems",
-      "Computer Vision",
-      "Edge AI",
-      "Robotics"
+      "Python & NumPy",
+      "Machine Learning Foundations",
+      "Generative AI",
+      "LLM Applications",
+      "Agentic AI",
+      "Backend Engineering"
     ],
-    "recruiter_summary": "Engineering student building scalable software, intelligent systems, and embedded solutions with a strong focus on quality, documentation, and real-world impact.",
-    "developer_summary": "Focused on building reliable engineering systems with clean architecture, maintainable code, thoughtful documentation, and an emphasis on understanding fundamentals before implementation.",
+    "recruiter_summary": "Engineering student seeking Summer 2027 internships in AI/ML, software engineering and computing research.",
+    "developer_summary": "Focused on building practical skills, understanding code and developing reliable software through testing and iteration.",
     "role_title": "Electronics & Communication Engineering Undergraduate",
-    "role_subtitle": "Software Engineering • Embedded Systems • Artificial Intelligence"
+    "role_subtitle": "AI Engineering & Software Development"
   },
   "hero": {
-    "badge": "v1.0 • Booting",
-    "headline_line2": "Built once.",
-    "headline_line3": "Understood completely.",
-    "subhead": "Building intelligent systems across software, embedded engineering, and AI—from first principles to production.",
-    "cta_primary_label": "See Projects",
-    "cta_secondary_label": "Terminal",
-    "cta_tertiary_label": "",
-    "stat_focus_value": "Intelligent Systems",
-    "stat_modes_value": "Recruiter • Developer"
+    "badge": "Open to Summer 2027 internships",
+    "headline_line2": "Building toward",
+    "headline_line3": "AI engineering.",
+    "subhead": "I’m a third-year ECE student at LNMIIT Jaipur. I’m building my foundation in Python, machine learning and software engineering through hands-on practice.",
+    "cta_primary_label": "Explore my work",
+    "cta_secondary_label": "View CV",
+    "cta_tertiary_label": "Get in touch",
+    "stat_focus_value": "AI & Software",
+    "stat_modes_value": "Learning · Building"
   },
   "about": {
-    "eyebrow": "/about",
-    "title": "Engineer DNA",
-    "subtitle": "How I think, build, and grow as an engineer.",
+    "eyebrow": "About",
+    "title": "A little about me",
+    "subtitle": "An engineering student building practical AI and software skills, one project at a time.",
     "bio_paragraphs": [
-      "I am an Electronics and Communication Engineering undergraduate at LNMIIT Jaipur who enjoys building complete engineering systems. My interests span software engineering, embedded systems, artificial intelligence, and electronics, with a focus on understanding how these disciplines work together rather than in isolation."
+      "I’m Harshil Jain, a third-year Electronics and Communication Engineering undergraduate at LNMIIT, Jaipur (Class of 2028). My focus is software development and AI engineering.",
+      "I have a foundation in C++ and data structures and algorithms, with 270+ LeetCode problems solved. I’m developing my Python and NumPy skills through hands-on work, progressing toward machine learning, generative AI and agentic AI.",
+      "Bug2Brief is my completed hackathon prototype. I directed its AI-assisted development, tested and debugged the implementation, and studied the reliability of structured LLM responses. I’m now working toward writing and understanding more of the code independently.",
+      "Outside of coding, I serve as an Undergraduate Senator in the Student Gymkhana and Associate Coordinator of Phoenix Robotics Club. I also served as Creative Lead for ASME EFx 2026."
     ],
     "facts": [
       {
-        "label": "Location",
-        "value": "Jaipur, Rajasthan, India"
-      },
-      {
         "label": "Education",
-        "value": "B.Tech ECE, LNMIIT Jaipur"
+        "value": "B.Tech ECE · LNMIIT Jaipur"
       },
       {
-        "label": "Current Focus",
-        "value": "Software Engineering, AI & Embedded Systems"
+        "label": "Graduation",
+        "value": "2028 (expected)"
       },
       {
-        "label": "Open To",
-        "value": "Software Engineering & AI Internships"
+        "label": "Focus",
+        "value": "AI engineering & software"
       },
       {
-        "label": "Interests",
-        "value": "Problem Solving, Robotics & System Design"
+        "label": "Open to",
+        "value": "Summer 2027 internships"
       },
       {
-        "label": "Currently Learning",
-        "value": "Computer Vision, Edge AI"
+        "label": "Currently learning",
+        "value": "Python and NumPy"
       }
     ]
   },
   "narrative": {
-    "positioning": "Harshil Jain is a systems-focused engineer who builds complete products across software, embedded systems, and artificial intelligence. Rather than specializing in a single layer of the stack, he enjoys understanding how hardware, software, and intelligence work together to solve real engineering problems—from first principles to production.",
-    "professional_summary": "Electronics & Communication Engineering undergraduate at LNMIIT Jaipur with a multidisciplinary focus spanning software engineering, embedded systems, and artificial intelligence. Passionate about designing production-ready systems through strong engineering fundamentals, practical implementation, and continuous learning.",
-    "career_mission": "Build intelligent systems that seamlessly integrate hardware, software, and artificial intelligence while continuously learning, documenting, and contributing to meaningful engineering solutions.",
+    "positioning": "Third-year B.Tech ECE student at LNMIIT Jaipur, developing AI engineering and software development skills through independent practice and hands-on projects.",
+    "professional_summary": "Engineering student seeking Summer 2027 internships in AI/ML, software engineering and computing research.",
+    "career_mission": "Build reliable AI-enabled software through strong engineering fundamentals, independent implementation and meaningful collaboration.",
     "philosophy": {
-      "title": "Understand the Whole System",
-      "body": "I believe engineering problems rarely belong to a single discipline. A hardware bug can surface as a software issue, and an AI system is only as reliable as the software and hardware beneath it. Rather than treating these layers separately, I enjoy understanding the complete system before building or optimizing individual components."
+      "title": "Learn by building",
+      "body": "Understand the problem, implement the smallest useful solution, test the result and iterate."
     },
     "core_values": [
       {
         "label": "Consistency",
-        "evidence": "Years of JEE preparation — the same routine, repeated until it paid off (95.83 percentile, JEE Main)."
-      },
-      {
-        "label": "Discipline",
-        "evidence": "The Kota years: structured preparation from Class XI through JEE Advanced (AIR 23142)."
+        "evidence": "Practicing data structures and algorithms on LeetCode."
       },
       {
         "label": "Learning",
-        "evidence": "DSA, OS, DBMS, and system design alongside a full ECE course load."
-      },
-      {
-        "label": "Problem Solving",
-        "evidence": "Active on LeetCode, Codeforces, and HackerRank."
+        "evidence": "Building Python and NumPy foundations through practical exercises."
       },
       {
         "label": "Leadership",
-        "evidence": "Creative Lead, ASME EFx 2026."
-      },
-      {
-        "label": "Creativity",
-        "evidence": "Creative Lead for ASME EFx 2026; member of the Capriccio Music Club."
-      },
-      {
-        "label": "Curiosity",
-        "evidence": "Robotics, quantum computing, and music clubs — joined all three."
-      },
-      {
-        "label": "Teamwork",
-        "evidence": "Phoenix Robotics, QBit Quantum Computing, Capriccio — all collaborative by nature."
+        "evidence": "Student Gymkhana Undergraduate Senator and Phoenix Robotics Club Associate Coordinator."
       }
     ],
     "differentiators": [
-      "Builds complete systems across hardware, software, and AI.",
-      "Every project is backed by code, documentation, demonstrations, or measurable outcomes.",
-      "Treats documentation with the same importance as implementation.",
-      "Focused on understanding and owning the entire engineering lifecycle—from design to deployment."
+      "270+ LeetCode problems solved in C++",
+      "Completed AI-assisted hackathon prototype; honest about contribution",
+      "Building independent AI engineering foundations"
     ],
-    "short_bio": "Electronics & Communication Engineering undergraduate building production-ready software, embedded systems, and AI solutions with a systems-first engineering mindset.",
+    "short_bio": "Third-year B.Tech ECE student at LNMIIT Jaipur, developing AI engineering and software development skills through independent practice and hands-on projects.",
     "long_bio": [
-      "Harshil Jain is a B.Tech Electronics & Communication Engineering student at LNMIIT, Jaipur — fifth semester, 7.79 CGPA, 95.83 percentile at JEE Main. He works across three areas: embedded hardware (PCB design, FPGA, microcontrollers, robotics), full-stack development (React, Next.js, Node.js, MongoDB), and applied AI (computer vision, AI agents).",
-      "That range comes with results: a Frontend Developer internship at AIMargdarshak, Creative Lead for ASME EFx 2026, and hackathon placements at Smart India Hackathon, Samsung Solve for Tomorrow, Flipkart GRID 8.0, and Cognee Hangover AI. Certified in PCB Design (Altium, LNMIIT) and Embedded Systems (LNMIIT).",
-      "Long term, he wants to own products fully — the hardware and the software — rather than one piece of either."
+      "I’m Harshil Jain, a third-year Electronics and Communication Engineering undergraduate at LNMIIT, Jaipur (Class of 2028). My focus is software development and AI engineering.",
+      "I have a foundation in C++ and data structures and algorithms, with 270+ LeetCode problems solved. I’m developing my Python and NumPy skills through hands-on work, progressing toward machine learning, generative AI and agentic AI.",
+      "Bug2Brief is my completed hackathon prototype. I directed its AI-assisted development, tested and debugged the implementation, and studied the reliability of structured LLM responses. I’m now working toward writing and understanding more of the code independently.",
+      "Outside of coding, I serve as an Undergraduate Senator in the Student Gymkhana and Associate Coordinator of Phoenix Robotics Club. I also served as Creative Lead for ASME EFx 2026."
     ]
   },
   "education": [
@@ -141,71 +117,33 @@
       "start": "2024",
       "end": "2028 (Expected)",
       "location": "Jaipur, Rajasthan, India",
-      "summary": "Electronics & Communication Engineering undergraduate with a multidisciplinary focus on Software Engineering, Embedded Systems, Artificial Intelligence, and Robotics. Passionate about building production-ready engineering systems through strong fundamentals, hands-on projects, and continuous learning.",
-      "cgpa": "7.79",
+      "summary": "B.Tech ECE undergraduate developing AI engineering and software development skills alongside engineering coursework.",
+      "cgpa": null,
       "coursework": [
-        "Data Structures & Algorithms",
-        "Operating Systems",
-        "Database Management Systems",
-        "Computer Networks",
-        "Object-Oriented Programming",
-        "Software Engineering",
-        "Digital Electronics",
-        "Microprocessors & Microcontrollers",
-        "Embedded Systems",
-        "Signals & Systems",
-        "Probability & Statistics"
+        "Introduction to AI and ML",
+        "Data Structures and Algorithms",
+        "Programming for Problem Solving",
+        "Linear Algebra and Complex Analysis",
+        "Probability and Statistics",
+        "Signals and Systems"
       ],
       "achievements": [
-        "Creative Lead - ASME EFx 2026",
-        "Member - Phoenix Robotics Club",
-        "Member - Capriccio Music Club",
-        "Member - QBit Quantum Computing Club"
+        "Undergraduate Senator — Student Gymkhana",
+        "Associate Coordinator — Phoenix Robotics Club",
+        "Creative Lead — ASME EFx 2026"
       ],
       "related_project_slugs": [
-        "harshil-os",
-        "supportpilot"
+        "bug2brief"
       ]
-    },
-    {
-      "school": "Lord Buddha Public School, Kota",
-      "degree": "Class XII",
-      "field": "Science (PCM)",
-      "start": "2022",
-      "end": "2024",
-      "location": "Kota, Rajasthan, India",
-      "summary": "Completed senior secondary education with a strong foundation in Mathematics and Physics while preparing for national engineering entrance examinations.",
-      "cgpa": null,
-      "coursework": [],
-      "achievements": [
-        "95.83 Percentile - JEE Main",
-        "Qualified JEE Advanced (AIR 23142)"
-      ],
-      "related_project_slugs": []
-    },
-    {
-      "school": "MSS Public School, Kishangarh",
-      "degree": "Class X",
-      "field": null,
-      "start": "2020",
-      "end": "2022",
-      "location": "Kishangarh, Rajasthan, India",
-      "summary": "Completed secondary education with distinction and developed an early interest in engineering, technology, and problem solving.",
-      "cgpa": null,
-      "coursework": [],
-      "achievements": [
-        "95.40%"
-      ],
-      "related_project_slugs": []
     }
   ],
   "contact": {
     "email": "kotaharshil2906@gmail.com",
-    "phone": "+91 9829011410",
+    "phone": null,
     "location": "Jaipur, Rajasthan, India",
-    "page_eyebrow": "/ contact",
-    "page_title": "Let's Connect",
-    "page_subtitle": "Open to internships, engineering collaborations, open-source projects, and meaningful conversations."
+    "page_eyebrow": "Contact",
+    "page_title": "Let’s connect",
+    "page_subtitle": "Open to Summer 2027 software engineering, AI/ML and computing research opportunities."
   },
   "social": {
     "github": "https://github.com/harshiljain2911",
@@ -213,49 +151,35 @@
     "twitter": null,
     "email": "mailto:kotaharshil2906@gmail.com",
     "leetcode": "https://leetcode.com/u/harshiljain2911/",
-    "codeforces": "https://codeforces.com/profile/harshiljain2911",
-    "hackerrank": "https://www.hackerrank.com/harshiljain2911"
+    "codeforces": null,
+    "hackerrank": null
   },
   "resume": {
-    "file_url": "/uploads/resumes/Harshil_resume-9eafdbbf.pdf",
+    "file_url": "/uploads/resumes/Harshil_Jain_Resume.pdf",
     "files": [],
-    "download_mode": "print",
-    "role_line": "Engineering Across Hardware, Software & AI"
+    "download_mode": "file",
+    "role_line": "AI Engineering & Software Development · B.Tech ECE ’28"
   },
   "seo": {
-    "default_title_suffix": "Harshil Jain Portfolio",
-    "default_description": "Harshil Jain is an Electronics & Communication Engineering undergraduate at LNMIIT Jaipur building production-ready software, embedded systems, and AI solutions. Explore projects, certifications, engineering domains, research, and technical achievements.",
+    "default_title_suffix": "Harshil Jain",
+    "default_description": "Harshil Jain — third-year B.Tech ECE student at LNMIIT Jaipur, pursuing AI engineering and software development. Explore Bug2Brief, coding practice and internship interests.",
     "keywords": [
       "Harshil Jain",
-      "Harshil/OS",
-      "Harshil Jain Portfolio",
-      "Electronics & Communication Engineering",
-      "Software Engineering",
-      "Full Stack Development",
-      "Embedded Systems",
-      "Artificial Intelligence",
-      "Intelligent Systems",
-      "React",
-      "Next.js",
-      "FastAPI",
-      "Python",
+      "LNMIIT",
+      "AI engineering",
+      "Software engineering",
       "C++",
-      "Data Structures and Algorithms",
-      "Computer Vision",
-      "Edge AI",
-      "Robotics",
-      "PCB Design",
-      "FPGA",
-      "ESP32",
-      "Engineering Portfolio",
-      "LNMIIT Jaipur"
+      "Python",
+      "Data structures and algorithms",
+      "Bug2Brief",
+      "Summer 2027 internships"
     ],
-    "site_url": null,
-    "og_image_default": null
+    "site_url": "https://www.harshiljain.online",
+    "og_image_default": "https://www.harshiljain.online/social-card.png"
   },
   "footer": {
-    "tagline": "An engineer's operating system. Built on first principles. Designed for real-world systems.",
-    "copyright_name": "Harshil / OS"
+    "tagline": "Learning deeply. Building deliberately.",
+    "copyright_name": "Harshil Jain"
   },
   "favicon": {
     "url": null
@@ -267,24 +191,12 @@
   "nav": {
     "primary": [
       {
-        "label": "Domains",
-        "to": "/domains"
-      },
-      {
-        "label": "Projects",
+        "label": "Work",
         "to": "/projects"
       },
       {
-        "label": "Resume",
-        "to": "/resume"
-      },
-      {
-        "label": "Certifications",
-        "to": "/certifications"
-      },
-      {
-        "label": "Achievements",
-        "to": "/achievements"
+        "label": "About",
+        "to": "/about"
       },
       {
         "label": "Education",
@@ -301,16 +213,20 @@
     ],
     "recruiter": [
       {
-        "label": "Projects",
+        "label": "Work",
         "to": "/projects"
+      },
+      {
+        "label": "About",
+        "to": "/about"
+      },
+      {
+        "label": "Education",
+        "to": "/education"
       },
       {
         "label": "Experience",
         "to": "/experience"
-      },
-      {
-        "label": "Certifications",
-        "to": "/certifications"
       },
       {
         "label": "Contact",
@@ -319,24 +235,24 @@
     ],
     "footer_columns": [
       {
-        "title": "Explore",
+        "title": "Portfolio",
         "links": [
           {
-            "label": "Domains",
-            "to": "/domains"
-          },
-          {
-            "label": "Projects",
+            "label": "Work",
             "to": "/projects"
           },
           {
-            "label": "Blog",
-            "to": "/blog"
+            "label": "About",
+            "to": "/about"
+          },
+          {
+            "label": "Resume",
+            "to": "/resume"
           }
         ]
       },
       {
-        "title": "Chronology",
+        "title": "Background",
         "links": [
           {
             "label": "Education",
@@ -347,48 +263,36 @@
             "to": "/experience"
           },
           {
-            "label": "Achievements",
-            "to": "/achievements"
-          },
-          {
-            "label": "Certifications",
-            "to": "/certifications"
-          },
-          {
-            "label": "Timeline",
-            "to": "/timeline"
+            "label": "Learning focus",
+            "to": "/domains"
           }
         ]
       },
       {
-        "title": "Modes",
+        "title": "Connect",
         "links": [
-          {
-            "label": "Recruiter Mode",
-            "to": "/recruiter"
-          },
-          {
-            "label": "Developer Mode",
-            "to": "/developer"
-          },
           {
             "label": "Contact",
             "to": "/contact"
+          },
+          {
+            "label": "Technical details",
+            "to": "/developer"
           }
         ]
       }
     ]
   },
   "recruiter": {
-    "eyebrow": "/ recruiter mode",
-    "title": "Why Hire Me?",
-    "subtitle": "Every project, achievement, certification, and experience on this portfolio is backed by code, documentation, demonstrations, or measurable results—not marketing.",
-    "next_step_eyebrow": "/ next step",
-    "next_step_title": "Let's Start a Conversation.",
-    "pitch": "I enjoy solving engineering problems that span more than one discipline. My work combines software engineering, embedded systems, and artificial intelligence to build complete, production-oriented solutions rather than isolated components.\n\nAlongside my academic journey at LNMIIT Jaipur, I have gained practical experience through internships, engineering projects, hackathons, and technical certifications. Every claim on this portfolio is supported by working code, documentation, demonstrations, or measurable outcomes.\n\nIf you're looking for someone who learns quickly, takes ownership, and enjoys building complete engineering systems from first principles to production, I'd love to contribute to your team."
+    "eyebrow": "Recruiter overview",
+    "title": "Harshil Jain",
+    "subtitle": "Engineering student seeking Summer 2027 internships in AI/ML, software engineering and computing research.",
+    "next_step_eyebrow": "Get in touch",
+    "next_step_title": "Let's start a conversation.",
+    "pitch": "I’m seeking Summer 2027 internships in AI/ML, software engineering and computing research, with a foundation in C++ and DSA and a growing Python and AI skill set."
   },
   "developer": {
-    "mode_summary": "I build software the same way I build engineering systems—starting from first principles, prioritizing maintainability, documenting decisions, and treating architecture as seriously as implementation."
+    "mode_summary": "This portfolio is a React and FastAPI project built with AI-assisted development. I’m working toward deeper independent engineering ownership."
   },
   "ai": {
     "provider": "openrouter",

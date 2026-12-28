@@ -4,7 +4,7 @@ import { Loader2, Check, AlertCircle } from "lucide-react";
 import { submitContact } from "@/lib/api";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { PageShell, SectionHeader } from "@/components/layout/PageShell";
-import { useSite } from "@/lib/useContent";
+import { useSite, useLiveContent } from "@/lib/useContent";
 import { T } from "@/lib/testIds";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -12,6 +12,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export default function Contact() {
   const { data: site } = useSite();
   const contact = site?.contact;
+  const { data: canSend } = useLiveContent();
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "", company: "" });
   const [state, setState] = useState("idle"); // idle | loading | success | error
   const [errorMsg, setErrorMsg] = useState("");
@@ -27,6 +28,12 @@ export default function Contact() {
     if (!EMAIL_RE.test(form.email)) {
       setState("error"); setErrorMsg("Please provide a valid email."); return;
     }
+    if (!canSend) {
+      const url = `mailto:${contact.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(`${form.message}\n\nFrom: ${form.name} (${form.email})`)}`;
+      window.location.href = url;
+      setState("draft");
+      return;
+    }
     setState("loading");
     try {
       await submitContact(form);
@@ -34,7 +41,7 @@ export default function Contact() {
       setForm({ name: "", email: "", subject: "", message: "", company: "" });
     } catch (err) {
       setState("error");
-      setErrorMsg(err?.response?.data?.detail || "Something went wrong. Try again.");
+      setErrorMsg(typeof err?.response?.data?.detail === "string" ? err.response.data.detail : "The form could not send the message. Please try direct email below.");
     }
   };
 
@@ -48,10 +55,15 @@ export default function Contact() {
           subtitle={contact?.page_subtitle || "Direct line. Recruiter emails welcome. Product ideas welcomer."}
         />
 
+        <div className="mb-6 max-w-3xl rounded-xl border border-border bg-card p-5 text-sm">
+          <p className="font-semibold">Direct contact</p>
+          <p className="mt-2 text-muted-foreground">For internships and collaborations, email me or connect on LinkedIn.</p>
+          <div className="mt-4 flex flex-wrap gap-3"><a className="portfolio-button portfolio-button-secondary" href={site.social.email}>Email me</a><a className="portfolio-button portfolio-button-secondary" href={site.social.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></div>
+        </div>
         <form
           onSubmit={submit}
           data-testid={T.contact.form}
-          className="grid max-w-3xl gap-4 border border-border bg-card p-6 md:p-8"
+          className="grid max-w-3xl gap-4 rounded-xl border border-border bg-card p-6 md:p-8"
         >
           <div className="grid gap-4 md:grid-cols-2">
           <label className="block">
@@ -108,7 +120,7 @@ export default function Contact() {
 
           <div className="flex items-center justify-between gap-4">
             <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              submitContactForm() → /api/contact
+              {canSend ? "Send a message directly." : "Opens your email app; nothing is sent automatically."}
             </div>
             <button
               type="submit"
@@ -116,10 +128,11 @@ export default function Contact() {
               disabled={state === "loading"}
               className="inline-flex items-center gap-2 border border-primary bg-primary px-5 py-3 text-xs font-bold uppercase tracking-[0.24em] text-primary-foreground hard-shadow-hover disabled:opacity-60"
             >
-              {state === "loading" ? (<><Loader2 className="h-4 w-4 animate-spin" /> Sending</>) : "Send message"}
+              {state === "loading" ? (<><Loader2 className="h-4 w-4 animate-spin" /> Sending</>) : canSend ? "Send message" : "Open email draft"}
             </button>
           </div>
 
+          {state === "draft" && <p role="status" className="text-sm text-muted-foreground">Your email draft was requested. Review and send it in your email app.</p>}
           <AnimatePresence>
             {state === "success" && (
               <motion.div
