@@ -2,209 +2,134 @@
 
 # Harshil/OS
 
-### An engineering portfolio built like a product — a black/orange "operating system" for showcasing real work.
+### A recruiter-first engineering portfolio · Version 2.0.1
 
-Full-stack portfolio platform with a headless CMS, an admin panel, a grounded AI assistant with multi-provider fallback, live GitHub integration, and production email — all wrapped in a deliberate industrial design language.
+Personal portfolio of **Harshil Jain** — B.Tech ECE, LNMIIT Jaipur (Class of 2028), developing skills in AI engineering and software development.
 
-**🔗 Live:** [harshiljain.online](https://harshiljain.online) &nbsp;·&nbsp; **API:** [api.harshiljain.online](https://api.harshiljain.online)
+[**Visit the live portfolio**](https://harshiljain.online) · [View résumé & research CV](https://www.harshiljain.online/resume) · [Release v2.0.1](https://github.com/harshiljain2911/Harshil-OS/releases/tag/v2.0.1)
 
-[![Live](https://img.shields.io/badge/Live-harshiljain.online-FF4000)](https://harshiljain.online)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.139-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://python.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?logo=tailwindcss&logoColor=white)
+![Version](https://img.shields.io/badge/version-2.0.1-0d9488)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 </div>
 
----
+[![Harshil/OS v2.0.1 homepage in dark mode](screenshots/v2.0.1/home-dark.jpg)](https://harshiljain.online)
 
-![Home](screenshots/home.png)
+## What's new in v2.0
 
-## Overview
+Released December 28, 2026, v2 replaces the original operating-system-inspired public interface with a minimal, responsive experience designed for internship and research applications.
 
-**Harshil/OS** is the personal engineering portfolio of **Harshil Jain** (B.Tech ECE, LNMIIT Jaipur), reimagined as a small production platform rather than a static page. Content is data, edited through a password-protected admin panel and validated at the boundary; an embedded AI assistant answers questions grounded in that content; and the whole thing is designed to deploy.
+- **Clear introduction:** graduation year, current focus, internship availability and quick links.
+- **Light and dark themes:** a consistent, teal-accented design across the public portfolio.
+- **Honest project presentation:** a dedicated Bug2Brief case study documenting its purpose, architecture, my role in AI-assisted development, testing and debugging, and its prototype status.
+- **Education, leadership and learning:** separate pages for academic background, experience, and skills being practised or planned.
+- **Two downloadable documents:** a one-page software/AI résumé and a research-focused CV.
+- **Resilient public pages:** a validated content snapshot and email fallback keep the essential portfolio useful when the backend is unavailable.
 
-It is open-sourced as a reference for anyone who wants a **content-driven, self-hostable portfolio** with a real backend.
+**v2.0.1** restores the original abstract engineering illustration on the homepage and places the professional portrait on About and Contact instead.
 
-## Features
+## Current screenshots
 
-- 🖥️ **"Operating System" UI** — a cohesive black/orange industrial design language with a boot-sequence hero, keyboard-driven terminal (`⌘/Ctrl+K`), and universal search (`⌘/Ctrl+/`).
-- 🧠 **Grounded AI assistant** — retrieval over live portfolio content, streaming (SSE) responses, first-person voice, conversation memory, citations, and suggested follow-ups. Scrolls independently of the page (ChatGPT-style).
-- 🔀 **Multi-provider AI with automatic fallback** — OpenRouter → OpenAI → Gemini → Anthropic. Detects available keys, retries the next provider on failure, and never surfaces provider errors to visitors. Live health probe in the admin.
-- 🗂️ **Headless JSON CMS** — every collection (projects, domains, experience, certifications, blog, timeline, achievements, resumes) is JSON on disk, schema-validated with Pydantic. The server refuses to boot on invalid content.
-- 🔐 **Admin panel** — auth via signed token, schema-driven CRUD forms, drafts/archive, a media library, and AI provider management.
-- 📄 **Resume system** — in-browser PDF viewer (zoom / fit / page nav / print / download), lazy-loaded, with per-domain resume variants.
-- 📬 **Production contact form** — server-side validation, honeypot spam trap, rate limiting, Resend email delivery, and a durable file fallback so a message is never lost.
-- 🐙 **Live GitHub repositories** — real repos (stars, language, description, updated date) via the GitHub API.
-- ⚡ **Production-minded frontend** — route-level prerendering (`react-snap`), lazy-loaded heavy chunks (PDF engine), accessible focus/keyboard handling, and a strict no-horizontal-overflow responsive audit.
+Captured directly from the deployed website on December 29, 2026.
 
-## Screenshots
+| Homepage — light theme | About — portrait and profile |
+| :--- | :--- |
+| [![Light theme](screenshots/v2.0.1/home-light.jpg)](https://www.harshiljain.online/) | [![About page](screenshots/v2.0.1/about.jpg)](https://www.harshiljain.online/about) |
+| **Bug2Brief case study** | **Résumé and research CV** |
+| [![Bug2Brief project case study](screenshots/v2.0.1/bug2brief-case-study.jpg)](https://www.harshiljain.online/projects/bug2brief) | [![Résumé and research CV](screenshots/v2.0.1/resume.jpg)](https://www.harshiljain.online/resume) |
 
-| Home | Domains | Projects |
-|---|---|---|
-| ![Home](screenshots/home.png) | ![Domains](screenshots/domains.png) | ![Projects](screenshots/projects.png) |
-
-| Developer Mode | Recruiter Mode | Resume |
-|---|---|---|
-| ![Developer](screenshots/developer.png) | ![Recruiter](screenshots/recruiter.png) | ![Resume](screenshots/resume.png) |
-
-| AI Assistant | Admin — AI Providers | Contact |
-|---|---|---|
-| ![Assistant](screenshots/assistant.png) | ![Admin](screenshots/admin.png) | ![Contact](screenshots/contact.png) |
+The original v1 screenshots remain in [`screenshots/`](screenshots) for historical reference. They are not representative of the current public UI.
 
 ## Architecture
 
-```
-┌─────────────────────────────┐        ┌──────────────────────────────────────┐
-│  Frontend (React 19 / CRA)  │        │  Backend (FastAPI)                     │
-│                             │        │                                        │
-│  Pages · Admin · Assistant  │ HTTPS  │  /api/content   headless JSON CMS      │
-│  Tailwind · Framer Motion   │◄──────►│  /api/assistant grounded RAG + SSE     │
-│  React Query · React Router │  /api  │  /api/contact   Resend + file fallback │
-│                             │        │  /api/github    live repos             │
-│                             │        │  /api/admin     auth · CRUD · media    │
-└─────────────────────────────┘        └───────────────┬──────────────────────┘
-                                                        │
-                          ┌─────────────────────────────┼───────────────────────────┐
-                          │                             │                            │
-                   content/*.json               MongoDB (optional)          External APIs
-                   (source of truth,             contact submissions        OpenRouter/OpenAI/
-                    Pydantic-validated)                                      Gemini · Resend · GitHub
-```
-
-The **content JSON files are the source of truth.** They are validated by `models.py` at boot; the AI assistant retrieves over them live, so publishing new content in the admin immediately updates both the site and what the assistant knows — no re-indexing.
-
-See [`docs/Architecture.md`](docs/Architecture.md) for the full write-up.
-
-## Tech Stack
-
-**Frontend:** React 19 · React Router 7 · Tailwind CSS 3.4 · Framer Motion 11 · TanStack Query 5 · react-pdf · CRACO · react-snap
-
-**Backend:** FastAPI · Pydantic v2 · Uvicorn · httpx · slowapi (rate limiting) · Motor (MongoDB, optional)
-
-**Integrations:** OpenRouter / OpenAI / Google Gemini / Anthropic (assistant) · Resend (email) · GitHub REST API
-
-## Folder Structure
+The repository retains the full-stack foundation from v1 while v2 focuses on the public visitor experience.
 
 ```
-Harshil-OS/
-├── frontend/            # React app (pages, components, admin, assistant)
-│   ├── src/
-│   │   ├── pages/       # routes incl. pages/admin/*
-│   │   ├── components/  # layout, assistant, media, terminal, search, ui
-│   │   └── lib/         # api clients, hooks, helpers
-│   └── public/
-├── backend/             # FastAPI app
-│   ├── content/         # JSON CMS — the source of truth (per collection)
-│   ├── routers/         # content, assistant, contact, github, admin, seo, og
-│   ├── uploads/         # media & resume PDFs served by the app
-│   ├── models.py        # Pydantic schemas + COLLECTION_MAP
-│   ├── server.py        # app entrypoint (/api router)
-│   └── .env.example
-├── docs/                # Architecture, Deployment, Admin/Content/AI guides
-├── screenshots/         # README imagery
-├── .github/             # issue / PR templates
-├── README.md · CHANGELOG.md · CONTRIBUTING.md · LICENSE · .gitignore
+React frontend (Vercel)
+  ├─ public portfolio pages and documents
+  ├─ validated fallback content snapshot
+  └─ optional API requests
+           │
+           ▼
+FastAPI backend
+  ├─ Pydantic-validated JSON content
+  ├─ admin/content APIs
+  ├─ optional grounded AI assistant and provider fallback
+  └─ optional contact delivery and GitHub integration
 ```
 
-Full annotated tree: [`docs/Folder-Structure.md`](docs/Folder-Structure.md).
+| Layer | Technology |
+| :--- | :--- |
+| Frontend | React 19, React Router, Tailwind CSS, Framer Motion, TanStack Query, CRACO |
+| Backend | FastAPI, Pydantic, Uvicorn, HTTPX |
+| Optional integrations | AI providers, Resend, GitHub REST API, MongoDB |
+| Public deployment | Vercel · [harshiljain.online](https://harshiljain.online) |
 
-## How It Works
+The public pages and résumé PDFs are deployed. Backend-dependent features require a configured and available service; they are not prerequisites for browsing the portfolio. No provider keys are required for the fallback public experience.
 
-1. **Content** lives as JSON in `backend/content/<collection>/*.json`, validated by Pydantic at boot (invalid data ⇒ the server won't start).
-2. The **frontend** fetches content via `/api/content/*` and renders it with React Query caching.
-3. The **admin panel** (`/admin`) authenticates, then edits those JSON files through schema-driven forms and a media library.
-4. The **AI assistant** retrieves the most relevant content per question, streams a grounded answer, and cites sources — falling back across AI providers automatically.
-5. The **contact form** validates, checks a honeypot, rate-limits, and sends via Resend (with a durable file fallback).
+## Run locally
 
-## Installation
-
-**Prerequisites:** Node 18+, Python 3.11+, (optional) MongoDB.
+Clone the repository:
 
 ```bash
 git clone https://github.com/harshiljain2911/Harshil-OS.git
 cd Harshil-OS
 ```
 
-### Backend
-
-```bash
-cd backend
-python -m venv .venv
-# Windows:  .venv\Scripts\activate      macOS/Linux:  source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env          # then fill in values
-uvicorn server:app --host 127.0.0.1 --port 8899
-```
-
 ### Frontend
 
 ```bash
 cd frontend
-npm install          # or yarn / pnpm
-cp .env.example .env # set REACT_APP_BACKEND_URL=http://localhost:8899
-npm start            # http://localhost:3000
+npm install
+npm start
 ```
 
-## Environment Variables
+Open `http://localhost:3000`. For a production build, run `npm run build`.
 
-All secrets live in `backend/.env` (never committed). See [`backend/.env.example`](backend/.env.example) for the full, commented template.
+### Optional backend
 
-| Variable | Required | Purpose |
-|---|---|---|
-| `ADMIN_PASSWORD`, `ADMIN_JWT_SECRET` | ✅ | Admin login + session signing |
-| `OPENROUTER_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY` | ⚠️ one | AI assistant (else retrieval-only) |
-| `RESEND_API_KEY`, `RESEND_TO`, `RESEND_FROM` | ✅ (email) | Contact-form delivery |
-| `PORTFOLIO_GITHUB_USER` | ✅ | Repositories shown on Developer page |
-| `MONGO_URL`, `DB_NAME` | optional | Store contact submissions in a DB |
-| `CORS_ORIGINS` | ✅ (prod) | Allowed frontend origins |
+From the repository root:
 
-Frontend needs only `REACT_APP_BACKEND_URL`.
+```bash
+cd backend
+python -m venv .venv
+# macOS/Linux: source .venv/bin/activate
+# Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env
+uvicorn server:app --host 127.0.0.1 --port 8899
+```
 
-## Admin Panel
+Configure real values only for the services you intend to use. To point the frontend to your local backend, copy [`frontend/.env.example`](frontend/.env.example) to `frontend/.env` and use `REACT_APP_BACKEND_URL=http://localhost:8899`. Keep all private keys and credentials out of Git.
 
-Visit `/admin`, log in with `ADMIN_PASSWORD`. From there you can manage every content collection, upload media, edit resumes, and configure/test AI providers. Full walkthrough: [`docs/Admin-Guide.md`](docs/Admin-Guide.md).
+## Repository layout
 
-## Content Management
+```
+Harshil-OS/
+├── frontend/         # Public React app, components, assets and optional admin UI
+├── backend/          # FastAPI, content models, routers and integrations
+├── docs/             # Technical documentation
+├── screenshots/
+│   └── v2.0.1/       # Current deployed interface
+├── tests/            # Verification scripts and tests
+├── CHANGELOG.md
+└── README.md
+```
 
-Content is JSON-on-disk, edited through the admin's schema-driven forms (or directly, if you prefer). Each collection maps to a Pydantic model. See [`docs/Content-Guide.md`](docs/Content-Guide.md).
+## Documentation and releases
 
-## AI Assistant
+- [Changelog](CHANGELOG.md) · [Latest release](https://github.com/harshiljain2911/Harshil-OS/releases/tag/v2.0.1)
+- [Architecture](docs/Architecture.md) · [Deployment](docs/Deployment.md)
+- [Content guide](docs/Content-Guide.md) · [Admin guide](docs/Admin-Guide.md) · [AI assistant](docs/AI-Assistant.md)
+- [Previous README and original screenshots](https://github.com/harshiljain2911/Harshil-OS/blob/0e5433744fe2d194771092f0c0f144e5bd654155/README.md)
 
-A retrieval-grounded assistant that speaks in the first person, remembers the conversation, cites portfolio content, and automatically fails over across AI providers. Configure and health-check it in **Admin → AI Providers**. Details: [`docs/AI-Assistant.md`](docs/AI-Assistant.md).
-
-## Media Library
-
-Upload and organize images, resume PDFs, and other assets from the admin; files are stored under `backend/uploads/` and served by the app. Referenced by content via URL.
-
-## Deployment
-
-Live in production:
-
-- **Frontend → Vercel** — [https://harshiljain.online](https://harshiljain.online)
-- **Backend → Railway** (`uvicorn server:app`) — [https://api.harshiljain.online](https://api.harshiljain.online)
-- **Database → PostgreSQL / MongoDB Atlas** (optional)
-
-Step-by-step, with every required env var: [`docs/Deployment.md`](docs/Deployment.md).
-
-## Contributing
-
-Contributions are welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md) and the issue/PR templates in `.github/`.
-
-## License
-
-[MIT](LICENSE) © Harshil Jain.
-
-## Future Roadmap
-
-- [ ] Vector embeddings for retrieval (beyond keyword scoring)
-- [ ] Analytics dashboard in the admin
-- [ ] Blog authoring with rich media
-- [ ] Multi-language content
-- [ ] Automated visual-regression tests in CI
-- [ ] One-click deploy templates (Vercel + Railway)
+The v2 release was verified with a production frontend build, content validation, and desktop/mobile smoke tests, as recorded in the changelog.
 
 ## Credits
 
-Designed and built by **Harshil Jain**. Powered by React, FastAPI, and the open-source ecosystem listed above.
+Personal portfolio of **Harshil Jain**. The initial implementation and subsequent redesign were developed with AI assistance; the repository documents the software and its evolution rather than claiming independent mastery of every technology.
+
+[MIT License](LICENSE) · [Portfolio](https://harshiljain.online) · [LinkedIn](https://www.linkedin.com/in/harshil-jain-543940317/)
